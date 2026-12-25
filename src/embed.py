@@ -64,7 +64,7 @@ def embed_passages(args, passages, model, tokenizer):
                         embeddings = model.encode(batch_text, instruction="", batch_size=args.per_gpu_batch_size)
                         embeddings = torch.tensor(embeddings, device='cpu')
                     else:
-                        encoded_batch = tokenizer.batch_encode_plus(
+                        encoded_batch = tokenizer(
                             batch_text,
                             return_tensors="pt",
                             max_length=args.passage_maxlength,
